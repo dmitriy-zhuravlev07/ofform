@@ -1,0 +1,46 @@
+/* OFFORM design tokens */
+
+:root {
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --concrete: #e6e7e3;
+  --concrete-2: #c8cac4;
+  --muted: #585a55; /* 7:1 on paper, 5.6:1 on concrete */
+  --lime: #b8f400; /* a surface under black text, or type on black. Never type on white (1.3:1) */
+  --flare: #d0290a; /* sale and errors only, 5.3:1 on paper */
+  --flare-light: #ff7a5c; /* errors on black, 7.6:1 */
+  --line: rgb(10 10 10 / 0.16);
+
+  --container: 2560px;
+  --gutter: clamp(16px, 3vw, 48px);
+  --gap: clamp(14px, 1.5vw, 24px);
+  --section-y: clamp(60px, 6vw, 112px); /* before a section */
+  --head-gap: clamp(18px, 1.5vw, 28px); /* heading to its own content, always much smaller */
+  --header-h: 68px;
+  --bar-h: 40px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 160ms;
+  --dur: 320ms;
+
+  --fs-small: 0.875rem;
+  --fs-body: 1rem;
+  --fs-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+}
+
+/* ── Type ── */
+:root {
+  --font-head: "Special Gothic Expanded One", "Arial Black", sans-serif;
+  --font-body: "Special Gothic", Arial, sans-serif;
+  --head-weight: 400;
+  --head-ls: -0.005em;
+  --head-lh: 0.94;
+
+  --fs-display: clamp(2.75rem, 1.2rem + 5vw, 6rem);
+  --fs-h2: clamp(2rem, 1.3rem + 2.6vw, 4rem);
+  --fs-h3: clamp(1.25rem, 1.05rem + 0.8vw, 1.875rem);
+
+  /* 45° corner of photos and the hard offset shadow */
+  --c: clamp(20px, 2.6vw, 40px);
+  --sh: 6px;
+}

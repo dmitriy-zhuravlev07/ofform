@@ -1,0 +1,163 @@
+.thumb {
+  position: relative;
+  display: grid;
+  flex: none;
+  align-items: center;
+  width: 72px;
+  height: 90px;
+  overflow: hidden;
+  background: var(--concrete);
+}
+
+.thumb > img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* ── Lines ── */
+.lines li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px 12px 12px;
+}
+
+.lines li + li {
+  border-top: 1px solid var(--line);
+}
+
+.lines strong,
+.lines span {
+  display: block;
+  line-height: 1.35;
+}
+
+.lines div span {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.lines a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.lines p {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Sums ── */
+.sums > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+}
+
+.sums dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sums .total {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+}
+
+.total dt,
+.total dd {
+  font-size: 1.375rem;
+  line-height: 1;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.address {
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.address > * {
+  display: block;
+}
+
+/* ── Status ── */
+.tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 2px solid var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tag[data-status="placed"],
+.tag[data-status="packed"],
+.tag[data-status="shipped"] {
+  background: var(--lime);
+}
+
+.tag[data-status="cancelled"] {
+  background: var(--concrete);
+  color: var(--muted);
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 2px solid var(--ink);
+}
+
+.progress li {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 6px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.progress li + li {
+  border-left: 2px solid var(--ink);
+}
+
+.progress [data-done] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.progress [aria-current] {
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cancelled {
+  padding: 14px 18px;
+  background: var(--concrete);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .progress li {
+    font-size: 0.8125rem;
+  }
+
+  .lines li {
+    gap: 12px;
+    padding-right: 14px;
+  }
+}

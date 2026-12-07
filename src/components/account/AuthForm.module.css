@@ -1,0 +1,80 @@
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--ink);
+}
+
+.tabs button {
+  min-height: 56px;
+  font-weight: 700;
+}
+
+.tabs button + button {
+  border-left: 2px solid var(--ink);
+}
+
+.tabs button:hover {
+  background: var(--concrete);
+}
+
+.tabs [aria-pressed="true"],
+.tabs [aria-pressed="true"]:hover {
+  background: var(--lime);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -5px;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.link {
+  justify-self: start;
+  min-height: 44px;
+  margin: -8px 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 4px;
+}
+
+.note {
+  padding: 12px 14px;
+  background: var(--lime);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.go {
+  width: calc(100% - 4px);
+  min-height: 56px;
+}
+
+.demo {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+@media (max-width: 420px) {
+  .form {
+    padding: 20px 16px;
+  }
+}

@@ -1,0 +1,118 @@
+.stage {
+  width: 100%;
+}
+
+.area {
+  position: absolute;
+  container-type: inline-size;
+  outline: 2px dashed transparent;
+  outline-offset: 0;
+  transition: outline-color var(--fast) linear;
+}
+
+.stage:hover .area,
+.area[data-active] {
+  outline-color: var(--muted);
+}
+
+.guideX,
+.guideY {
+  position: absolute;
+  background: var(--flare);
+}
+
+.guideX {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+}
+
+.guideY {
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+}
+
+.layer {
+  position: absolute;
+  width: max-content;
+  line-height: 0.98;
+  text-align: center;
+  white-space: pre;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.layer:focus-visible {
+  outline: none;
+}
+
+.layer:hover {
+  outline: 2px solid var(--muted);
+}
+
+.layer[data-font="head"] {
+  font-family: var(--font-head);
+}
+
+.layer[data-font="body"] {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.ghost {
+  display: block;
+  opacity: 0;
+}
+
+.ghost img {
+  width: 100%;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  outline: 2px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--lime);
+  pointer-events: none;
+}
+
+.turn,
+.scale {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.turn {
+  top: -46px;
+  left: calc(50% - 16px);
+  width: 32px;
+  height: 32px;
+  cursor: grab;
+}
+
+.scale {
+  right: -14px;
+  bottom: -14px;
+  width: 26px;
+  height: 26px;
+  background: var(--lime);
+  cursor: nwse-resize;
+}
+
+/* finger-sized */
+.turn::after,
+.scale::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}

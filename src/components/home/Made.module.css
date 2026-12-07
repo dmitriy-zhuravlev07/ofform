@@ -1,0 +1,88 @@
+/* The hero cut, mirrored: photo on the right, the diagonal runs the other way */
+.section {
+  --w: 60%;
+  --d: clamp(90px, 9vw, 150px);
+  --a: 46%;
+  --g: 12px;
+  position: relative;
+  display: grid;
+  min-height: clamp(460px, 36vw, 640px);
+  margin-top: var(--section-y);
+  border-block: 2px solid var(--ink);
+}
+
+.photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--w);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--d) 100%, var(--d) calc(var(--a) + var(--d)), 0 var(--a));
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 60% 60%;
+}
+
+.panel {
+  position: absolute;
+  inset: 0 calc(var(--w) - var(--d) + var(--g)) 0 0;
+  background: var(--ink);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--d)) 0,
+    calc(100% - var(--d)) calc(var(--a) + var(--g) * 0.414),
+    100% calc(var(--a) + var(--d) + var(--g) * 0.414),
+    100% 100%,
+    0 100%
+  );
+}
+
+.text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: calc(100% - var(--w) - var(--g));
+  padding: clamp(32px, 3vw, 56px) clamp(24px, 3vw, 56px) clamp(32px, 3vw, 56px) var(--gutter);
+  color: var(--paper);
+}
+
+.text p {
+  max-width: 44ch;
+  margin-top: 18px;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+.text .btn {
+  --shadow: var(--paper);
+  margin-top: 28px;
+}
+
+@media (max-width: 960px) {
+  .section {
+    --d: 64px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--ink);
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .photo {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 68vw;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, var(--d) 100%, 0 calc(100% - var(--d)));
+  }
+
+  .text {
+    width: 100%;
+    padding: 28px var(--gutter) 44px;
+  }
+}

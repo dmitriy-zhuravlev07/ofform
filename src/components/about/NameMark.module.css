@@ -1,0 +1,121 @@
+.name {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: stretch;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px, 2vw, 40px) clamp(24px, 4vw, 72px) clamp(20px, 2vw, 40px) 0;
+}
+
+.words li {
+  border-top: 2px solid #3a3b38;
+}
+
+.words li:last-child {
+  border-bottom: 2px solid #3a3b38;
+}
+
+.words button {
+  display: block;
+  width: 100%;
+  padding: 16px 0 12px;
+  color: var(--ink);
+  -webkit-text-stroke: 2px var(--paper);
+  font-family: var(--font-head);
+  font-size: clamp(3.25rem, 6.4vw, 7.5rem);
+  line-height: 0.95;
+  text-align: left;
+  text-transform: uppercase;
+  transition: transform var(--dur) var(--ease);
+}
+
+.words [data-on] button {
+  color: var(--lime);
+  -webkit-text-stroke-color: var(--lime);
+  transform: translateX(clamp(12px, 1.6vw, 28px));
+}
+
+.words button:focus-visible {
+  outline-offset: -4px;
+}
+
+/* the text unfolds without moving anything else by hand */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur) var(--ease);
+}
+
+[data-on] > .fold {
+  grid-template-rows: 1fr;
+}
+
+.fold p {
+  max-width: 44ch;
+  overflow: hidden;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+[data-on] > .fold p {
+  padding-bottom: 20px;
+}
+
+.stage {
+  width: 100%;
+  height: clamp(440px, calc(100dvh - 320px), 680px);
+  border-left: 2px solid #3a3b38;
+}
+
+.axis {
+  stroke: #3a3b38;
+  stroke-width: 4;
+  stroke-dasharray: 14 12;
+  transition: stroke var(--dur) linear;
+}
+
+.axis[data-on] {
+  stroke: var(--lime);
+}
+
+.trace {
+  fill: var(--ink);
+  stroke: #6b6c67;
+  stroke-width: 3;
+  stroke-dasharray: 10 9;
+}
+
+.part {
+  fill: var(--paper);
+  transition:
+    transform 620ms var(--ease),
+    fill var(--dur) linear;
+}
+
+.part[data-on] {
+  fill: var(--lime);
+}
+
+@media (max-width: 960px) {
+  .name {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    order: -1;
+    height: 78vw;
+    border: 2px solid #3a3b38;
+  }
+
+  .words {
+    padding: 24px 0 0;
+  }
+
+  .words button {
+    font-size: 3.5rem;
+  }
+}

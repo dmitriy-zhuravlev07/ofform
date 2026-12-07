@@ -1,0 +1,66 @@
+.side {
+  position: sticky;
+  top: var(--header-h);
+  align-self: start;
+}
+
+.side li {
+  border-bottom: 2px solid var(--ink);
+}
+
+.side a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 20px 0 var(--gutter);
+  font-weight: 600;
+}
+
+.side a:not([aria-current]):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* one mark that slides, instead of rows that blink */
+.mark {
+  position: absolute;
+  background: var(--lime);
+  transition:
+    top 420ms var(--ease),
+    left 420ms var(--ease),
+    width 420ms var(--ease),
+    height 420ms var(--ease);
+}
+
+.side a:focus-visible {
+  outline-offset: -5px;
+}
+
+@media (max-width: 960px) {
+  .side {
+    z-index: 20;
+    min-width: 0;
+    overflow-x: auto;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+    scrollbar-width: none;
+  }
+
+  .side ul {
+    display: flex;
+    width: max-content;
+  }
+
+  .side li {
+    border-right: 2px solid var(--ink);
+    border-bottom: 0;
+  }
+
+  .side a {
+    min-height: 52px;
+    padding: 0 18px;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,49 @@
+.root {
+  position: sticky;
+  top: calc(var(--header-h) + var(--bar) - 2px);
+  /* until the script measures it */
+  height: calc(100dvh - var(--header-h) - var(--bar));
+}
+
+.scroll {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* the list melts away instead of being cut */
+.root[data-more] .scroll {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+}
+
+.track {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  pointer-events: none;
+}
+
+.thumb {
+  position: absolute;
+  right: 4px;
+  width: 6px;
+  background: var(--ink);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.thumb[hidden] {
+  display: none;
+}
+
+.thumb:hover,
+.thumb:active {
+  width: 10px;
+}

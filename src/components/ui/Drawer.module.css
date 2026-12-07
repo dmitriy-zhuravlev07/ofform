@@ -1,0 +1,119 @@
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(460px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.drawer[open] {
+  animation: slide var(--dur) var(--ease);
+}
+
+.drawer::backdrop {
+  background: rgb(10 10 10 / 0.6);
+}
+
+.drawer[data-center] {
+  inset: 0;
+  width: min(720px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--lime);
+  animation: none;
+}
+
+.drawer[data-sheet] {
+  width: min(660px, calc(100vw - 32px));
+}
+
+.drawer[data-narrow] {
+  width: min(520px, calc(100vw - 32px));
+}
+
+@media (max-width: 560px) {
+  .drawer[data-sheet] {
+    inset: auto 0 0;
+    width: 100vw;
+    margin: 0;
+    border-width: 2px 0 0;
+    box-shadow: 0 -8px 0 var(--lime);
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: inherit;
+}
+
+.head {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  height: 64px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.head p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+  font-size: 1.375rem;
+  line-height: 1;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.head span {
+  min-width: 28px;
+  padding: 0 7px;
+  background: var(--lime);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+}
+
+.head button {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  border-left: 2px solid var(--ink);
+}
+
+.head button:hover {
+  background: var(--lime);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.foot {
+  flex: none;
+  padding: 16px 24px 24px 20px;
+  border-top: 2px solid var(--ink);
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}

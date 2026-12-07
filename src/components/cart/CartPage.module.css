@@ -1,0 +1,86 @@
+.head {
+  padding-top: clamp(32px, 3.4vw, 60px);
+  padding-bottom: clamp(20px, 1.8vw, 32px);
+}
+
+.head h1,
+.empty h1 {
+  font-size: clamp(2.25rem, 1.2rem + 3.6vw, 5rem);
+}
+
+.wait {
+  min-height: 60vh;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 27vw, 480px);
+  gap: clamp(24px, 3vw, 56px);
+  align-items: start;
+}
+
+.lines {
+  border: 2px solid var(--ink);
+}
+
+.summary {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  margin: 0 8px 8px 0;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--lime);
+}
+
+.block {
+  padding: 20px 24px;
+}
+
+/* the promo row brings its own height */
+.block:has(> details) {
+  padding-block: 0;
+}
+
+.block + .block {
+  border-top: 2px solid var(--ink);
+}
+
+.go {
+  width: calc(100% - 4px);
+  min-height: 60px;
+  margin-top: 20px;
+  font-size: 1.0625rem;
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.empty {
+  padding-top: clamp(40px, 5vw, 96px);
+}
+
+.empty p {
+  max-width: 46ch;
+  margin-top: 16px;
+  font-size: var(--fs-lead);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+@media (max-width: 1040px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary {
+    position: static;
+  }
+}

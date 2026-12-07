@@ -1,0 +1,69 @@
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(220px, 22vw, 400px);
+  column-gap: var(--gap);
+  max-width: var(--container);
+  margin-inline: auto;
+  /* room for the lift and the hard shadow, which the scroller would cut */
+  margin-top: -8px;
+  padding: 8px var(--gutter) 4px;
+  overflow-x: auto;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail[data-drag] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.rail[data-drag] a {
+  cursor: grabbing;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail li {
+  scroll-snap-align: start;
+}
+
+.arrows {
+  display: flex;
+  border: 2px solid var(--ink);
+}
+
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 44px;
+}
+
+.arrows button + button {
+  border-left: 2px solid var(--ink);
+}
+
+.arrows button:hover:not(:disabled) {
+  background: var(--lime);
+}
+
+.arrows button:disabled {
+  color: #9a9b97;
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .rail {
+    grid-auto-columns: 62vw;
+  }
+
+  /* swipe is enough here */
+  .arrows {
+    display: none;
+  }
+}

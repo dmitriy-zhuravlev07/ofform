@@ -1,0 +1,109 @@
+.info details + details {
+  border-top: 2px solid var(--ink);
+}
+
+.info summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0 var(--r) 0 var(--l);
+  font-size: 1.125rem;
+  line-height: 1.1;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.info summary::-webkit-details-marker {
+  display: none;
+}
+
+.info summary:hover {
+  background: var(--concrete);
+}
+
+.info summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.info summary svg {
+  transition: transform var(--fast) var(--ease);
+}
+
+.info [open] summary svg {
+  transform: rotate(180deg);
+}
+
+.body {
+  padding: 0 var(--r) 24px var(--l);
+}
+
+.text p {
+  max-width: 52ch;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.text ul {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.text li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.4;
+}
+
+.text li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.4em;
+  width: 8px;
+  height: 8px;
+  background: var(--lime);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.rows > div {
+  display: grid;
+  grid-template-columns: clamp(96px, 9vw, 150px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  line-height: 1.4;
+}
+
+.rows > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.rows dt {
+  color: var(--muted);
+}
+
+.rows dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 4px;
+}

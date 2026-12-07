@@ -1,0 +1,641 @@
+/*
+ * Built like the mark: two masses split by a 45° gap.
+ * --w photo width, --d how far the diagonal travels, --a where it starts, --g the gap.
+ */
+.hero {
+  --h: clamp(620px, calc(100svh - var(--header-h) - var(--bar-h) - 130px), max(760px, 41vw));
+  --w: 58%;
+  --d: clamp(90px, 9vw, 150px);
+  --a: 24%;
+  --g: 12px;
+  /* models stand left of centre */
+  --fx: 4%;
+  --pad: clamp(22px, 2vw, 36px);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: var(--h);
+  border-bottom: 2px solid var(--ink);
+}
+
+.photo,
+.pins {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w);
+}
+
+.photo {
+  overflow: hidden;
+  background: var(--concrete-2);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% var(--a),
+    calc(100% - var(--d)) calc(var(--a) + var(--d)),
+    calc(100% - var(--d)) 100%,
+    0 100%
+  );
+}
+
+.img {
+  object-fit: cover;
+  object-position: var(--fx) 0;
+  opacity: 0;
+  transition: opacity var(--dur) linear;
+}
+
+.img[data-active="true"] {
+  opacity: 1;
+}
+
+/* ── Markers. The stage repeats object-fit: cover, so they stay on the clothes at any size ── */
+.pins {
+  z-index: 4;
+  /* a marker of what is cropped away goes with it */
+  overflow-y: clip;
+  container-type: size;
+  pointer-events: none;
+}
+
+.stage {
+  --sw: max(100cqw, 100cqh * var(--r));
+  position: absolute;
+  top: 0;
+  left: calc((100cqw - var(--sw)) * 0.04);
+  width: var(--sw);
+  aspect-ratio: var(--r);
+}
+
+.pinWrap {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  pointer-events: auto;
+}
+
+.pinWrap[data-open] {
+  z-index: 2;
+}
+
+.pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: background-color var(--fast) linear;
+}
+
+/* 46px touch area */
+.pin::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.pin[data-hot],
+.pin[aria-expanded="true"] {
+  background: var(--lime);
+}
+
+.pop {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  display: flex;
+  width: 272px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--lime);
+  transform: translateY(-50%);
+  animation: pop var(--fast) var(--ease);
+}
+
+/* keeps the card open while the pointer travels to it */
+.pop::before {
+  content: "";
+  position: absolute;
+  inset: 0 100% 0 -16px;
+}
+
+.pinWrap[data-left] .pop {
+  left: auto;
+  right: calc(100% + 12px);
+}
+
+.pinWrap[data-left] .pop::before {
+  inset: 0 -16px 0 100%;
+}
+
+.popMedia {
+  position: relative;
+  flex: none;
+  width: 100px;
+  border-right: 2px solid var(--ink);
+}
+
+.popMedia img {
+  object-fit: cover;
+}
+
+.popBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0 0 14px;
+  line-height: 1.3;
+}
+
+.popName {
+  padding-right: 12px;
+  font-weight: 700;
+}
+
+.popName:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.popMeta {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.popPrice {
+  margin: 4px 0 12px;
+  font-weight: 700;
+}
+
+.popAdd {
+  min-height: 42px;
+  margin: auto 0 0 -14px;
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+
+.popAdd:hover {
+  background: var(--lime);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Black panel ── */
+.panelBg {
+  position: absolute;
+  inset: 0 0 0 calc(var(--w) - var(--d) + var(--g));
+  background: var(--ink);
+  clip-path: polygon(
+    var(--d) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(var(--a) + var(--d) + var(--g) * 0.414),
+    var(--d) calc(var(--a) + var(--g) * 0.414)
+  );
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  margin-left: calc(var(--w) + var(--g));
+  padding: var(--pad) var(--gutter) 0 var(--pad);
+  color: var(--paper);
+}
+
+.title {
+  font-size: clamp(2.5rem, 4.2vw, 6.75rem);
+}
+
+/* One strip: the text and its button share an outline */
+.intro {
+  display: flex;
+  margin: 18px 8px 0 0;
+  border: 2px solid var(--paper);
+}
+
+.intro p {
+  flex: 1;
+  padding: 12px 18px;
+  line-height: 1.4;
+}
+
+.cta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+  border-left: 2px solid var(--paper);
+  transition: background-color var(--fast) linear;
+}
+
+.cta:hover {
+  background: var(--paper);
+}
+
+/* ── Slider ── */
+.slider {
+  position: absolute;
+  right: calc(100% - var(--w) + var(--d) + 24px);
+  bottom: 24px;
+  z-index: 5;
+  display: flex;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-right: 2px solid var(--ink);
+}
+
+.toggle:hover {
+  background: var(--lime);
+}
+
+.dot {
+  width: 76px;
+  height: 44px;
+  padding: 0 7px;
+}
+
+.dot:nth-child(2) {
+  padding-left: 14px;
+}
+
+.dot:last-child {
+  padding-right: 14px;
+}
+
+.track {
+  display: block;
+  height: 8px;
+  background: var(--concrete-2);
+  transition: background-color var(--fast) linear;
+}
+
+.dot:hover .track {
+  background: var(--muted);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  animation: fill 7s linear forwards;
+}
+
+.hero[data-paused] .fill {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    animation: none;
+  }
+
+  .toggle {
+    display: none;
+  }
+}
+
+/* ── Look card ── */
+.shop {
+  position: relative;
+  z-index: 3;
+  align-self: end;
+  margin: 18px calc(var(--gutter) + 8px) calc(var(--pad) - 4px) calc(var(--w) - var(--d) + var(--g) + var(--pad));
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--lime);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 2px solid var(--ink);
+}
+
+.tabs button {
+  min-height: 46px;
+  padding: 4px 8px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.15;
+}
+
+.tabs button + button {
+  border-left: 2px solid var(--ink);
+}
+
+.tabs button:hover {
+  background: var(--concrete);
+}
+
+.tabs button[aria-pressed="true"] {
+  background: var(--lime);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 60px 84px 44px;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px 7px 7px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--fast) linear;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row[data-hot] {
+  background: var(--concrete);
+}
+
+.thumb {
+  position: relative;
+  width: 52px;
+  height: 54px;
+  overflow: hidden;
+  background: var(--concrete);
+}
+
+.thumb img {
+  object-fit: cover;
+}
+
+.info {
+  line-height: 1.25;
+}
+
+.name {
+  display: block;
+  font-weight: 700;
+}
+
+.name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.single {
+  font-size: var(--fs-small);
+  text-align: center;
+  color: var(--muted);
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.add:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px 16px;
+  border-top: 2px solid var(--ink);
+}
+
+.total p {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.total span {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.total strong {
+  font-family: var(--font-head);
+  font-weight: var(--head-weight);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.total .lookBtn span {
+  color: inherit;
+}
+
+@media (min-width: 961px) and (max-width: 1340px) {
+  .intro {
+    flex-direction: column;
+  }
+
+  .cta {
+    min-height: 46px;
+    justify-content: center;
+    border-left: 0;
+    border-top: 2px solid var(--paper);
+  }
+
+  .row {
+    grid-template-columns: 44px minmax(0, 1fr) 76px 44px;
+    gap: 10px;
+  }
+
+  .price {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    text-align: left;
+    padding-bottom: 2px;
+  }
+
+  .info {
+    grid-column: 2;
+    grid-row: 1;
+    padding-bottom: 24px;
+  }
+
+  .meta {
+    display: none;
+  }
+
+  .thumb {
+    width: 44px;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    --d: 64px;
+    display: flex;
+    flex-direction: column;
+    background: var(--ink);
+  }
+
+  .panelBg {
+    display: none;
+  }
+
+  .head {
+    order: 0;
+    margin: 0;
+    padding: 28px var(--gutter) 24px;
+  }
+
+  .title {
+    font-size: clamp(2.375rem, 11vw, 5rem);
+  }
+
+  .intro {
+    margin-right: 0;
+  }
+
+  .slider {
+    order: 1;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: flex-start;
+    margin: -20px 0 0 var(--gutter);
+    box-shadow: 4px 4px 0 var(--lime);
+  }
+
+  .photo,
+  .pins {
+    order: 1;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 105vw;
+  }
+
+  .photo {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--d)), calc(100% - var(--d)) 100%, 0 100%);
+  }
+
+  .pins {
+    contain: layout;
+    margin-top: -105vw;
+  }
+
+  .shop {
+    order: 2;
+    align-self: stretch;
+    margin: 20px calc(var(--gutter) + 8px) 36px var(--gutter);
+  }
+
+  .row {
+    grid-template-columns: 48px minmax(0, 1fr) 76px 44px;
+    gap: 10px;
+    padding: 8px 10px 8px 8px;
+  }
+
+  .thumb {
+    width: 48px;
+  }
+
+  .info {
+    grid-column: 2;
+    grid-row: 1;
+    padding-bottom: 26px;
+  }
+
+  .price {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    text-align: left;
+    padding-bottom: 2px;
+  }
+
+  .meta {
+    display: none;
+  }
+
+  /* .pins is the containing block here, so the card docks to the photo */
+  .pop,
+  .pinWrap[data-left] .pop {
+    position: fixed;
+    inset: auto auto 40px 16px;
+    width: 250px;
+    transform: none;
+  }
+
+  .popMedia {
+    width: 84px;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro {
+    flex-direction: column;
+  }
+
+  .cta {
+    min-height: 50px;
+    justify-content: center;
+    border-left: 0;
+    border-top: 2px solid var(--paper);
+  }
+
+  .tabs button {
+    font-size: 0.875rem;
+  }
+
+  .total {
+    padding: 12px 14px 16px;
+  }
+
+  .total p {
+    gap: 8px;
+  }
+
+  .total strong {
+    font-size: 1.25rem;
+  }
+}

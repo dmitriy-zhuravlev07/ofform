@@ -1,0 +1,88 @@
+.section {
+  margin-top: -2px;
+  border-top: 2px solid var(--ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid li + li {
+  border-left: 2px solid var(--ink);
+}
+
+.grid a {
+  display: block;
+  height: 100%;
+  padding: clamp(24px, 2.2vw, 40px) clamp(18px, 2vw, 36px) clamp(26px, 2.4vw, 44px);
+  transition: background-color var(--fast) linear;
+}
+
+.grid li:first-child a {
+  padding-left: var(--gutter);
+}
+
+.grid a:hover {
+  background: var(--lime);
+}
+
+.grid h3 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(1.0625rem, 0.8rem + 0.6vw, 1.375rem);
+  line-height: 1.15;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.grid svg {
+  flex: none;
+  transition: transform var(--fast) var(--ease);
+}
+
+.grid a:hover svg {
+  transform: translateX(4px);
+}
+
+.grid p {
+  max-width: 34ch;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grid li:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .grid li:nth-child(odd) a {
+    padding-left: var(--gutter);
+  }
+
+  .grid li:nth-child(n + 3) {
+    border-top: 2px solid var(--ink);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid li + li {
+    border-left: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .grid a {
+    padding: 20px var(--gutter);
+  }
+}

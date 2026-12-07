@@ -1,0 +1,50 @@
+.drop {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 150px;
+  padding: 20px;
+  background: var(--concrete);
+  border: 2px dashed var(--ink);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.drop:hover,
+.drop[data-over] {
+  background: var(--lime);
+}
+
+.drop span {
+  max-width: 30ch;
+  font-size: var(--fs-small);
+}
+
+.drop[data-compact] {
+  min-height: 96px;
+  padding: 10px 14px;
+  gap: 4px;
+}
+
+.drop[data-mini] {
+  flex-direction: row;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 10px;
+  background: var(--paper);
+  border-style: solid;
+}
+
+.drop[data-mini]:hover,
+.drop[data-mini][data-over] {
+  background: var(--lime);
+}
+
+.error {
+  margin-top: 10px;
+  color: var(--flare);
+}

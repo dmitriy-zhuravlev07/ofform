@@ -1,0 +1,332 @@
+.wait {
+  min-height: 80vh;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding-top: clamp(40px, 5vw, 96px);
+}
+
+.empty h1,
+.head h1 {
+  font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4.5rem);
+}
+
+.page {
+  display: grid;
+  grid-template: "head head" auto "steps summary" auto / minmax(0, 1fr) clamp(380px, 30vw, 520px);
+  gap: 0 clamp(28px, 3.4vw, 64px);
+  align-items: start;
+  padding-top: clamp(28px, 3vw, 52px);
+}
+
+.head {
+  grid-area: head;
+  margin-bottom: clamp(16px, 1.4vw, 24px);
+}
+
+.head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.head a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* ── Steps: the name on the left, the fields on the right ── */
+.steps {
+  --field-h: 46px;
+  grid-area: steps;
+  border: 2px solid var(--ink);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: clamp(130px, 11vw, 190px) minmax(0, 1fr);
+}
+
+.step + .step {
+  border-top: 2px solid var(--ink);
+}
+
+.label {
+  padding: 22px 12px 18px 22px;
+}
+
+.label h2,
+.summary h2 {
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.label button {
+  min-height: 36px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.label button:hover {
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 4px;
+}
+
+.body {
+  display: grid;
+  gap: 14px;
+  padding: 20px 22px 22px;
+}
+
+.half {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.half .small {
+  align-self: center;
+  margin-top: 28px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+/* ── Choices ── */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 12px;
+}
+
+.pays {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: var(--concrete);
+}
+
+.choice:has(:checked) {
+  background: var(--lime);
+}
+
+.choice:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.pays strong {
+  white-space: nowrap;
+}
+
+.choice strong {
+  display: block;
+}
+
+.choice b {
+  margin-left: auto;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.choice :checked + .mark::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--ink);
+}
+
+.card {
+  display: flex;
+  max-width: 460px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.card span {
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+
+.card span:first-child {
+  flex: 1;
+}
+
+.card span + span {
+  border-left: 2px solid var(--ink);
+}
+
+/* ── Summary ── */
+.summary {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  grid-area: summary;
+  margin: 0 8px 8px 0;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--lime);
+}
+
+.summary h2 {
+  padding: 18px 24px 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+/* a long bag scrolls, the total stays in sight */
+.lines {
+  max-height: max(290px, calc(100dvh - var(--header-h) - 460px));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.lines > li:last-child {
+  border-bottom: 0;
+}
+
+.block {
+  padding: 18px 24px 22px;
+  border-top: 2px solid var(--ink);
+}
+
+.block:has(> details) {
+  padding-block: 0;
+}
+
+.go {
+  width: calc(100% - 4px);
+  min-height: 60px;
+  margin-top: 18px;
+  font-size: 1.0625rem;
+}
+
+.paymentError {
+  margin-top: 14px;
+  color: var(--flare);
+}
+
+.note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1040px) {
+  .page {
+    grid-template: "head" auto "steps" auto "summary" auto / minmax(0, 1fr);
+    row-gap: 24px;
+  }
+
+  .head {
+    margin-bottom: -8px;
+  }
+
+  .summary {
+    position: static;
+  }
+
+  .lines {
+    max-height: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 8px 16px 0;
+  }
+
+  .body {
+    padding: 8px 16px 18px;
+  }
+
+  .block,
+  .summary h2 {
+    padding-inline: 16px;
+  }
+
+  .half {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .half .small {
+    margin: 0;
+  }
+
+  .pays {
+    gap: 8px;
+  }
+
+  /* the mark above the name, so the name keeps to one line */
+  .pays .choice {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 4px;
+    font-size: 0.9375rem;
+  }
+
+  .card {
+    font-size: 0.875rem;
+  }
+
+  .card span {
+    padding: 12px 8px;
+  }
+}

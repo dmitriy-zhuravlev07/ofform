@@ -1,0 +1,139 @@
+.menu {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ── Rows ── */
+.list summary,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 0 var(--gutter);
+  border-bottom: 2px solid var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  list-style: none;
+}
+
+.list summary::-webkit-details-marker {
+  display: none;
+}
+
+.list summary svg {
+  transition: transform var(--fast) var(--ease);
+}
+
+.list [open] summary {
+  background: var(--lime);
+}
+
+.list [open] summary svg {
+  transform: rotate(180deg);
+}
+
+.row:active,
+.row[aria-current] {
+  background: var(--lime);
+}
+
+.row small,
+.list details small {
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+
+/* ── Types: two compact columns ── */
+.list details ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--concrete);
+  border-bottom: 2px solid var(--ink);
+}
+
+.list details li {
+  border-bottom: 1px solid var(--concrete-2);
+}
+
+.list details li:nth-child(even) {
+  border-right: 1px solid var(--concrete-2);
+}
+
+.list details [data-all] {
+  grid-column: 1 / -1;
+}
+
+.list details a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 var(--gutter);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.list details a:active {
+  background: var(--lime);
+}
+
+/* ── Account ── */
+.foot {
+  position: relative;
+  flex: none;
+  margin-top: -2px;
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 16px calc(var(--gutter) + 4px) 20px var(--gutter);
+}
+
+.buttons > * {
+  padding-inline: 8px;
+}
+
+.me {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 0 var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.35;
+}
+
+.me strong {
+  display: block;
+  color: var(--lime);
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+}

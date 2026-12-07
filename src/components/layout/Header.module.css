@@ -1,0 +1,442 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: var(--bar-h);
+  padding: 0 var(--gutter);
+  background: var(--ink);
+  color: var(--lime);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bar a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bar a:hover {
+  color: var(--lime);
+}
+
+.short {
+  display: none;
+}
+
+/* One ruled strip: every block is a cell of the same height */
+.header {
+  /* the logo cell, the photos of the Shop panel line up with it */
+  --logo-w: calc(var(--gutter) + 196px + clamp(20px, 2vw, 32px) + 2px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  height: var(--header-h);
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+
+.logo {
+  flex: none;
+  width: var(--logo-w);
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(20px, 2vw, 32px) 0 var(--gutter);
+  border-right: 2px solid var(--ink);
+}
+
+.logo svg {
+  width: 196px;
+  height: auto;
+}
+
+.nav {
+  margin-right: auto;
+}
+
+.nav > ul {
+  display: flex;
+  height: 100%;
+}
+
+.nav > ul > li {
+  position: relative;
+  display: flex;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(12px, 1.3vw, 20px);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.shopTab .link {
+  padding-right: 8px;
+}
+
+/* Link and its arrow are one tab: same hover, same underline */
+.tab {
+  position: relative;
+  display: flex;
+}
+
+.tab::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  background: var(--lime);
+  border-top: 2px solid var(--ink);
+  opacity: 0;
+}
+
+.tab:has([aria-current="page"])::after {
+  opacity: 1;
+}
+
+.nav > ul > li:hover > .tab,
+.nav > ul > li[data-open] > .tab {
+  background: var(--lime);
+}
+
+.dropToggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  padding-right: 8px;
+}
+
+.dropToggle svg {
+  transition: transform var(--fast) var(--ease);
+}
+
+.dropToggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Full-width panel: photo and types for each fit, then shortcuts */
+.nav > ul > .shopTab {
+  position: static;
+}
+
+.drop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr clamp(200px, 19vw, 360px);
+  background: var(--paper);
+  border-block: 2px solid var(--ink);
+  box-shadow: 0 8px 0 var(--lime);
+}
+
+.drop[hidden] {
+  display: none;
+}
+
+.zone {
+  display: grid;
+  grid-template-columns: var(--logo-w) 1fr;
+  border-right: 2px solid var(--ink);
+}
+
+.zonePhoto {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  border-right: 2px solid var(--ink);
+  background: var(--concrete);
+}
+
+.zonePhoto img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.zonePhoto span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  isolation: isolate;
+  padding: 12px 34px 10px 16px;
+  background: var(--ink);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.zonePhoto span,
+.zonePhoto span::before {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.zonePhoto span::before {
+  content: "";
+  position: absolute;
+  inset: 2px 2px 0 0;
+  z-index: -1;
+  background: var(--paper);
+}
+
+.zonePhoto:hover span::before {
+  background: var(--lime);
+}
+
+/* lists of different length fill the same height */
+.zone ul {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.zone li + li {
+  border-top: 1px solid var(--line);
+}
+
+.zone li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  min-height: 46px;
+  padding: 0 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.zone li:first-child a {
+  font-weight: 700;
+}
+
+.zone small {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.zone li a:hover,
+.zone li a:focus-visible {
+  background: var(--lime);
+}
+
+.zone li a:hover small,
+.zone li a:focus-visible small {
+  color: var(--ink);
+}
+
+.quick {
+  display: grid;
+  grid-auto-rows: 1fr;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.quick li + li {
+  border-top: 2px solid #3a3b38;
+}
+
+.quick a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 22px;
+  font-size: clamp(1.125rem, 1.4vw, 1.625rem);
+  line-height: 1.1;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.quick a:hover,
+.quick a:focus-visible {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+}
+
+.search,
+.cell,
+.bag {
+  display: flex;
+  align-items: center;
+  border-left: 2px solid var(--ink);
+}
+
+.search {
+  gap: 12px;
+  width: clamp(150px, 15vw, 240px);
+  padding: 0 18px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.search svg {
+  color: var(--ink);
+}
+
+.cell {
+  position: relative;
+  justify-content: center;
+  width: var(--header-h);
+}
+
+.search:hover,
+.cell:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 0.9375rem;
+  line-height: 1;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.bag {
+  gap: 10px;
+  padding: 0 var(--gutter) 0 22px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.count {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: var(--fs-small);
+  line-height: 24px;
+  text-align: center;
+}
+
+.count[data-empty] {
+  background: var(--concrete);
+  color: var(--ink);
+}
+
+.bag:hover {
+  background: var(--lime);
+}
+
+.bag:hover .count {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.burger {
+  display: none;
+}
+
+/* under the bar and the header, down to the bottom of the window */
+.menu {
+  position: fixed;
+  inset: var(--menu-top, calc(var(--header-h) + var(--bar-h))) 0 0;
+  z-index: 39;
+  background: var(--paper);
+}
+
+@media (max-width: 1080px) {
+  .search {
+    width: var(--header-h);
+    padding: 0;
+    justify-content: center;
+  }
+
+  .search span,
+  .bagText {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .bar {
+    position: relative;
+    z-index: 40;
+  }
+
+  .nav,
+  .wide {
+    display: none;
+  }
+
+  .logo {
+    flex: 0 1 auto;
+    min-width: 0;
+    width: auto;
+    margin-right: auto;
+    border-right: 0;
+  }
+
+  .logo svg {
+    width: 152px;
+  }
+
+  /* fixed widths: the toolbar of the shop lines up with them */
+  .bag {
+    justify-content: center;
+    gap: 6px;
+    width: 80px;
+    padding: 0;
+  }
+
+  .search {
+    width: 52px;
+  }
+
+  .burger {
+    display: flex;
+    width: 56px;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}
+
+@media (min-width: 961px) {
+  .menu {
+    display: none;
+  }
+}

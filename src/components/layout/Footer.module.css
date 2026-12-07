@@ -1,0 +1,261 @@
+.footer {
+  --rule: 2px solid #3a3b38;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(380px, 5fr) 7fr;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(32px, 3vw, 48px) clamp(28px, 4vw, 72px) clamp(32px, 3vw, 48px) 0;
+}
+
+.logo {
+  align-self: flex-start;
+}
+
+.logo svg {
+  width: clamp(240px, 19vw, 340px);
+}
+
+.newsTitle {
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.form {
+  display: flex;
+  max-width: 440px;
+  border: 2px solid var(--paper);
+  box-shadow: 6px 6px 0 var(--lime);
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.form input::placeholder {
+  color: #b5b6b1;
+  opacity: 1;
+}
+
+.form button {
+  padding: 0 22px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.form[data-error] {
+  border-color: var(--flare-light);
+  box-shadow: 6px 6px 0 var(--flare-light);
+}
+
+.form input:focus-visible {
+  outline: 0;
+  background: #222320;
+}
+
+.newsError {
+  margin-top: 14px;
+  color: var(--flare-light);
+  font-size: var(--fs-small);
+}
+
+/* same place and height as the form, the line shows when it comes back */
+.done {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  max-width: 440px;
+  min-height: 52px;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.done p {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 10px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.done svg {
+  flex: none;
+}
+
+.left {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  border-left: 2px solid var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: var(--ink);
+  transform-origin: left;
+  animation: run 8s linear forwards;
+}
+
+@keyframes run {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.form button:hover {
+  background: var(--paper);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.columns nav {
+  padding: clamp(32px, 3vw, 48px) 16px clamp(28px, 2.6vw, 42px) clamp(20px, 2.4vw, 44px);
+  border-left: var(--rule);
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--lime);
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.columns a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.columns a:hover,
+.legalLinks a:hover {
+  color: var(--lime);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.legal {
+  border-top: var(--rule);
+  font-size: var(--fs-small);
+  color: #b5b6b1;
+}
+
+.legalIn {
+  display: flex;
+  align-items: center;
+  gap: 8px 28px;
+  min-height: 56px;
+}
+
+.legalLinks {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.legalLinks a,
+.toTop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.toTop {
+  align-self: stretch;
+  gap: 10px;
+  padding-left: 28px;
+  border-left: var(--rule);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.toTop:hover {
+  color: var(--lime);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    gap: 24px;
+    padding: 36px 0 32px;
+  }
+
+  .columns {
+    margin-inline: calc(var(--gutter) * -1);
+    border-top: var(--rule);
+  }
+
+  .columns nav {
+    padding: 22px 8px 18px var(--gutter);
+  }
+
+  .columns nav:first-child {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .columns nav {
+    padding-left: 14px;
+  }
+
+  .columns nav:first-child {
+    padding-left: var(--gutter);
+  }
+
+  .columns a {
+    min-height: 44px;
+    font-size: 0.9375rem;
+  }
+
+  .legalIn {
+    flex-wrap: wrap;
+    padding-block: 14px;
+  }
+
+  .legalIn > p:first-child {
+    width: 100%;
+  }
+
+  .legalLinks {
+    margin: 0 auto 0 0;
+  }
+
+  .toTop {
+    border-left: 0;
+  }
+}

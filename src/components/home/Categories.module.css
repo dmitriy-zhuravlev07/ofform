@@ -1,0 +1,123 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, clamp(220px, 20vw, 380px));
+  grid-template-areas:
+    "outerwear outerwear tees bottoms"
+    "outerwear outerwear hoodies bottoms"
+    "layers layers accessories accessories";
+  gap: var(--gap);
+}
+
+.cell[data-slug="outerwear"] {
+  grid-area: outerwear;
+}
+
+.cell[data-slug="tees"] {
+  grid-area: tees;
+}
+
+.cell[data-slug="hoodies"] {
+  grid-area: hoodies;
+}
+
+.cell[data-slug="bottoms"] {
+  grid-area: bottoms;
+}
+
+.cell[data-slug="layers"] {
+  grid-area: layers;
+}
+
+.cell[data-slug="accessories"] {
+  grid-area: accessories;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+
+.img {
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+.label {
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 44px);
+  white-space: nowrap;
+  padding: 12px 34px 12px 16px;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--ink);
+  font-size: clamp(1rem, 0.8rem + 0.6vw, 1.5rem);
+  line-height: 1.1;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.label::before {
+  content: "";
+  position: absolute;
+  inset: 2px 2px 0 0;
+  z-index: -1;
+  background: var(--paper);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+  transition: background-color var(--fast) linear;
+}
+
+.label svg {
+  flex: none;
+}
+
+.cell[data-slug="outerwear"] .label {
+  font-family: var(--font-head);
+  font-weight: var(--head-weight);
+  font-size: clamp(1.25rem, 0.8rem + 1.7vw, 2.5rem);
+  padding: 18px 40px 18px 22px;
+}
+
+@media (hover: hover) {
+  .tile:hover .img {
+    transform: scale(1.04);
+  }
+
+  .tile:hover .label::before {
+    background: var(--lime);
+  }
+
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 78vw 52vw 52vw 46vw;
+    grid-template-areas:
+      "outerwear outerwear"
+      "tees bottoms"
+      "hoodies bottoms"
+      "layers accessories";
+  }
+
+  .label,
+  .cell[data-slug="outerwear"] .label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    max-width: calc(100% - 46px);
+    font-size: 0.9375rem;
+    padding: 10px 24px 10px 12px;
+  }
+
+  .label svg {
+    display: none;
+  }
+}

@@ -1,0 +1,398 @@
+/* ── Line: the photo fills the whole height ── */
+.line {
+  --p: clamp(14px, 1.4vw, 24px);
+  display: grid;
+  grid-template: "photo top top" 1fr "photo controls links" auto / clamp(120px, 11vw, 180px) minmax(0, 1fr) auto;
+  min-height: clamp(150px, 13.75vw, 225px);
+}
+
+.line + .line {
+  border-top: 2px solid var(--ink);
+}
+
+.photo {
+  position: relative;
+  grid-area: photo;
+  overflow: hidden;
+  background: var(--concrete);
+  border-right: 2px solid var(--ink);
+}
+
+.photo > img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.photo[data-print] {
+  display: grid;
+  align-items: center;
+  padding: 6px;
+}
+
+.lineTop {
+  display: flex;
+  grid-area: top;
+  justify-content: space-between;
+  gap: 16px;
+  padding: var(--p) var(--p) 12px;
+}
+
+.name {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.meta {
+  color: var(--muted);
+}
+
+.sum {
+  flex: none;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum span {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.controls {
+  display: flex;
+  grid-area: controls;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 var(--p) var(--p);
+}
+
+.size {
+  width: 88px;
+}
+
+.qty {
+  display: flex;
+  border: 2px solid var(--ink);
+}
+
+.qty button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 40px;
+}
+
+.qty button:hover:not(:disabled) {
+  background: var(--lime);
+}
+
+.qty button:disabled {
+  color: #a3a49f;
+  cursor: default;
+}
+
+.qty output {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  display: flex;
+  grid-area: links;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 0 var(--p) var(--p) 12px;
+}
+
+.links button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.links button:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* ── Line in the drawer ── */
+.line[data-compact]:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+.line[data-compact] {
+  --p: 16px;
+  grid-template-columns: 108px minmax(0, 1fr) auto;
+  min-height: 136px;
+}
+
+.line[data-compact] .name,
+.line[data-compact] .sum {
+  font-size: 1rem;
+}
+
+.line[data-compact] .meta {
+  font-size: var(--fs-small);
+}
+
+.line[data-compact] .links span {
+  display: none;
+}
+
+.line[data-compact] .links {
+  padding: 0 6px 12px 0;
+}
+
+.line[data-compact] .controls {
+  padding-bottom: 12px;
+}
+
+.line[data-compact] .links button {
+  justify-content: center;
+  width: 44px;
+}
+
+.line[data-compact] .qty button {
+  width: 38px;
+  height: 36px;
+}
+
+/* ── Shipping ── */
+.ship p {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.track {
+  height: 14px;
+  margin-top: 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  border-right: 2px solid var(--ink);
+  transition: width var(--dur) var(--ease);
+}
+
+.track span[style="width: 100%;"],
+.track span[style="width: 0%;"] {
+  border-right: 0;
+}
+
+/* ── Promo ── */
+.promoBox summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.promoBox summary::-webkit-details-marker {
+  display: none;
+}
+
+.promoBox summary svg {
+  transition: transform var(--fast) var(--ease);
+}
+
+.promoBox[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.promoIn {
+  padding-bottom: 20px;
+}
+
+.promo input::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: none;
+  opacity: 1;
+}
+
+.promo {
+  display: flex;
+  border: 2px solid var(--ink);
+}
+
+.promo input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.promo input:focus-visible {
+  outline-offset: -3px;
+}
+
+.promo button {
+  padding: 0 20px;
+  border-left: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+.promo button:hover {
+  background: var(--lime);
+}
+
+.hint,
+.error {
+  margin-top: 6px;
+  font-size: var(--fs-small);
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--flare);
+}
+
+.applied {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 14px;
+  background: var(--lime);
+  border: 2px solid var(--ink);
+}
+
+.applied p {
+  flex: 1;
+  line-height: 1.3;
+}
+
+.applied button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-left: 2px solid var(--ink);
+}
+
+.applied button:hover {
+  background: var(--paper);
+}
+
+/* ── Sums ── */
+.totals > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.totals dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.off dd {
+  color: var(--flare);
+}
+
+.totals .total {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.total dt,
+.total dd {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: var(--head-weight);
+  line-height: 1;
+}
+
+/* on a phone the two actions become a strip under the piece */
+@media (max-width: 640px) {
+  .line:not([data-compact]) {
+    --p: 12px;
+    grid-template: "photo top" 1fr "photo controls" auto "links links" auto / 108px minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .line:not([data-compact]) .name,
+  .line:not([data-compact]) .sum {
+    font-size: 1.0625rem;
+  }
+
+  .line:not([data-compact]) .lineTop {
+    gap: 8px;
+  }
+
+  .line:not([data-compact]) .controls {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding-right: 10px;
+  }
+
+  .line:not([data-compact]) .size {
+    flex: 1;
+    max-width: 88px;
+    width: auto;
+  }
+
+  .line:not([data-compact]) .qty button {
+    width: 34px;
+  }
+
+  .line:not([data-compact]) .qty output {
+    min-width: 26px;
+  }
+
+  .line:not([data-compact]) .links {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .line:not([data-compact]) .links button {
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  .line:not([data-compact]) .links button + button {
+    border-left: 2px solid var(--ink);
+  }
+}

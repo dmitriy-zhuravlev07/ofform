@@ -1,0 +1,332 @@
+.wait {
+  min-height: 80vh;
+}
+
+.lost {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding-top: clamp(40px, 5vw, 96px);
+}
+
+/* one column that tells what happened, one that shows what it was about */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(380px, 31vw, 540px);
+  gap: clamp(28px, 4vw, 80px);
+  align-items: start;
+  padding-top: clamp(28px, 3.4vw, 64px);
+}
+
+.main {
+  max-width: 900px;
+}
+
+.sign {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+}
+
+/* the outline is the layer below, so it follows the cut too */
+.sign,
+.sign::before {
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+.sign {
+  --cut: 16px;
+}
+
+.sign::before {
+  --cut: 15px;
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: var(--lime);
+}
+
+.sign[data-bad]::before {
+  background: var(--flare);
+}
+
+.sign[data-bad] {
+  color: var(--paper);
+}
+
+.page h1,
+.lost h1 {
+  font-size: clamp(2.25rem, 1.2rem + 2.8vw, 4rem);
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  max-width: 54ch;
+  margin-top: 14px;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+
+/* ── Three facts ── */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  margin: 26px 0 16px;
+  border: 2px solid var(--ink);
+}
+
+.facts > div {
+  min-width: 0;
+  padding: 14px 18px;
+}
+
+.facts > div + div {
+  border-left: 2px solid var(--ink);
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.facts[data-bad] > div:last-child dd {
+  color: var(--flare);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* ── Account from an order ── */
+.keep {
+  display: grid;
+  gap: 14px;
+  margin: 28px 8px 0 0;
+  padding: 20px 22px 22px;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--lime);
+  line-height: 1.45;
+}
+
+.keep strong {
+  display: block;
+  font-size: 1.1875rem;
+}
+
+.keep > button {
+  justify-self: start;
+}
+
+.keepRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 18px;
+  align-items: start;
+}
+
+.keepRow > button {
+  margin-top: 29px;
+}
+
+.demo {
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+/* ── What to do ── */
+.sub {
+  margin: 30px 0 12px;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ways {
+  border: 2px solid var(--ink);
+}
+
+.ways li + li {
+  border-top: 2px solid var(--ink);
+}
+
+.ways a {
+  position: relative;
+  display: block;
+  padding: 14px 60px 14px 18px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.ways strong {
+  display: block;
+  color: var(--ink);
+}
+
+.ways svg {
+  position: absolute;
+  right: 18px;
+  top: calc(50% - 11px);
+  color: var(--ink);
+}
+
+.ways li:first-child a,
+.ways a:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* ── Receipt ── */
+.receipt {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  border: 2px solid var(--ink);
+}
+
+.receipt h2 {
+  padding: 16px 20px 14px;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.receipt h3 {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.part {
+  padding: 16px 20px 18px;
+  border-top: 2px solid var(--ink);
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid var(--ink);
+}
+
+.duo > div {
+  padding: 14px 20px 18px;
+}
+
+.duo > div + div {
+  border-left: 2px solid var(--ink);
+}
+
+.duo strong {
+  font-weight: 600;
+}
+
+.bag li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px 12px 12px;
+}
+
+.bag li + li {
+  border-top: 1px solid var(--line);
+}
+
+.bag p {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.bag strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.go {
+  width: calc(100% - 4px);
+  min-height: 54px;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 10px 0 -8px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1040px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receipt {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: baseline;
+    padding: 10px 16px;
+  }
+
+  .facts > div + div {
+    border-top: 2px solid var(--ink);
+    border-left: 0;
+  }
+
+  .keepRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .keepRow > button {
+    margin: 0 4px 0 0;
+  }
+
+  .actions > * {
+    width: calc(100% - 4px);
+  }
+
+  .duo > div {
+    padding-inline: 14px;
+  }
+}

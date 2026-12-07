@@ -1,0 +1,73 @@
+/* Sits on a hard shadow, lifts on hover, presses flat on click */
+.btn {
+  --shadow: var(--ink);
+  --rest: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: var(--rest) var(--rest) 0 var(--shadow);
+  transition:
+    transform var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    background-color var(--fast) linear;
+}
+
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    transform: translate(-2px, -2px);
+    box-shadow: calc(var(--rest) + 2px) calc(var(--rest) + 2px) 0 var(--shadow);
+  }
+}
+
+.btn:not(:disabled):active {
+  transform: translate(var(--rest), var(--rest));
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.solid {
+  --shadow: var(--lime);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.outline {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.link {
+  --rest: 0px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid currentColor;
+  gap: 10px;
+}
+
+.link.link:hover,
+.link.link:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}

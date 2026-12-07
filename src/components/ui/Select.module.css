@@ -1,0 +1,89 @@
+.root {
+  position: relative;
+  color: var(--ink);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 10px 0 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-weight: 700;
+  line-height: 1;
+  text-align: left;
+}
+
+.button:hover {
+  background: var(--concrete);
+}
+
+.chevron {
+  flex: none;
+  transition: transform var(--fast) var(--ease);
+}
+
+.button[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 2px);
+  z-index: 30;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--ink);
+  outline: none;
+  max-height: 304px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.list[data-up] {
+  top: auto;
+  bottom: calc(100% - 2px);
+}
+
+.list[hidden] {
+  display: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.option + .option {
+  border-top: 1px solid var(--line);
+}
+
+.option[data-active] {
+  background: var(--concrete);
+}
+
+.option[aria-selected="true"] {
+  background: var(--lime);
+}
+
+.option[aria-disabled] {
+  color: var(--muted);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}

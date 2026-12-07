@@ -1,0 +1,558 @@
+.shop {
+  --bar: 58px;
+  --side: clamp(270px, 20vw, 360px);
+}
+
+/* ── Title ── */
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding-top: clamp(32px, 3.4vw, 60px);
+  padding-bottom: clamp(20px, 1.8vw, 32px);
+}
+
+.head h1 {
+  font-size: clamp(2.25rem, 1.2rem + 3.6vw, 5rem);
+}
+
+.head p {
+  max-width: 60ch;
+  margin-top: 12px;
+  line-height: 1.45;
+}
+
+.fits {
+  display: flex;
+  flex: none;
+  border: 2px solid var(--ink);
+}
+
+.fits button {
+  min-height: 48px;
+  padding: 0 22px;
+  font-weight: 700;
+}
+
+.fits button + button {
+  border-left: 2px solid var(--ink);
+}
+
+.fits button:hover {
+  background: var(--concrete);
+}
+
+.fits button[aria-pressed="true"] {
+  background: var(--lime);
+}
+
+/* ── Toolbar: ruled like the header, sticks under it ── */
+.anchor {
+  scroll-margin-top: -16px;
+}
+
+.bar {
+  position: sticky;
+  top: calc(var(--header-h) - 2px);
+  z-index: 30;
+  display: flex;
+  height: var(--bar);
+  background: var(--paper);
+  border-block: 2px solid var(--ink);
+}
+
+.barBtn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  font-weight: 700;
+}
+
+.barBtn:hover {
+  background: var(--lime);
+}
+
+.barBtn:hover .badge {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.toggle {
+  width: var(--side);
+  padding-left: var(--gutter);
+  border-right: 2px solid var(--ink);
+}
+
+.open {
+  display: none;
+}
+
+.badge {
+  min-width: 24px;
+  padding: 0 6px;
+  background: var(--lime);
+  font-size: var(--fs-small);
+  line-height: 24px;
+  text-align: center;
+}
+
+.toggle .badge {
+  margin-left: auto;
+}
+
+.chips {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chips ul {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  height: 100%;
+  padding: 0 16px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px 0 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.clear {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.clear:hover {
+  text-decoration-thickness: 3px;
+}
+
+.total {
+  flex: none;
+  align-self: center;
+  padding: 0 20px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sort {
+  flex: none;
+  width: 190px;
+  border-left: 2px solid var(--ink);
+}
+
+.sort > button {
+  height: 100%;
+  padding: 0 16px;
+  border: 0;
+}
+
+.sort > ul {
+  left: -2px;
+  right: -2px;
+  top: 100%;
+}
+
+.density {
+  display: flex;
+  flex: none;
+  padding-right: calc(var(--gutter) - 14px);
+  border-left: 2px solid var(--ink);
+}
+
+.density button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  color: #8d8e89;
+}
+
+.density button:hover,
+.density button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+/* ── Filters and grid ── */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.shop[data-side] .layout {
+  grid-template-columns: var(--side) minmax(0, 1fr);
+}
+
+.side {
+  --px: 20px;
+  --px-left: var(--gutter);
+  border-right: 2px solid var(--ink);
+}
+
+.side[hidden] {
+  display: none;
+}
+
+.main {
+  min-height: calc(100dvh - var(--header-h) - var(--bar));
+  padding: clamp(20px, 1.8vw, 32px) var(--gutter) 0 clamp(20px, 1.8vw, 32px);
+}
+
+.shop:not([data-side]) .main {
+  padding-left: var(--gutter);
+}
+
+.grid {
+  --cols: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: clamp(26px, 2.4vw, 44px) var(--gap);
+}
+
+.grid[data-small],
+.shop:not([data-side]) .grid {
+  --cols: 4;
+}
+
+.shop:not([data-side]) .grid[data-small] {
+  --cols: 6;
+}
+
+.promo a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 4 / 5;
+  padding: clamp(14px, 1.6vw, 28px);
+  background: var(--lime);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition:
+    transform var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+
+.promo a:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.promoTitle {
+  font-family: var(--font-head);
+  font-size: clamp(1.125rem, 0.6rem + 1.4vw, 2.25rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.promoGo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.promoGo svg {
+  flex: none;
+}
+
+/* ── Nothing found ── */
+.empty {
+  max-width: 560px;
+  padding: clamp(16px, 4vw, 72px) 0;
+}
+
+.emptyTitle {
+  margin-bottom: 16px;
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  line-height: var(--head-lh);
+  text-transform: uppercase;
+}
+
+.empty ul {
+  margin: 12px 0 28px;
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--lime);
+}
+
+.empty li + li {
+  border-top: 2px solid var(--ink);
+}
+
+.empty li button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.empty li button:hover {
+  background: var(--lime);
+}
+
+.empty li span {
+  flex: none;
+  font-weight: 400;
+}
+
+/* ── Drawer ── */
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(440px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.drawer::backdrop {
+  background: rgb(10 10 10 / 0.6);
+}
+
+.drawerIn {
+  --px: 16px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.drawerHead {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 60px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.drawerHead p {
+  align-self: center;
+  padding-left: var(--px);
+  font-size: 1.375rem;
+  line-height: 1;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.drawerHead button {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  border-left: 2px solid var(--ink);
+}
+
+.drawerBody {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.drawerBody .fits {
+  margin: 16px;
+}
+
+.drawerBody .fits button {
+  flex: 1;
+}
+
+.drawerBody .fits + div {
+  border-top: 2px solid var(--ink);
+}
+
+.drawerBody li label {
+  min-height: 44px;
+}
+
+.drawerFoot {
+  display: grid;
+  flex: none;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  padding: 12px 20px 16px 16px;
+  border-top: 2px solid var(--ink);
+}
+
+@media (min-width: 2200px) {
+  .grid {
+    --cols: 4;
+  }
+
+  .grid[data-small],
+  .shop:not([data-side]) .grid {
+    --cols: 5;
+  }
+
+  .shop:not([data-side]) .grid[data-small] {
+    --cols: 7;
+  }
+}
+
+@media (max-width: 1240px) {
+  .grid {
+    --cols: 2;
+  }
+
+  .grid[data-small],
+  .shop:not([data-side]) .grid {
+    --cols: 3;
+  }
+
+  .shop:not([data-side]) .grid[data-small] {
+    --cols: 4;
+  }
+
+  .sort {
+    width: 170px;
+  }
+}
+
+@media (max-width: 960px) {
+  .head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .head .fits button {
+    flex: 1;
+  }
+
+  .bar {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .toggle,
+  .density {
+    display: none;
+  }
+
+  .open {
+    display: flex;
+    flex: 1;
+    min-height: 52px;
+    padding-left: var(--gutter);
+  }
+
+  .open .badge {
+    margin-left: auto;
+  }
+
+  /* the count is on the button of the drawer, here it stays for screen readers */
+  .total {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* search 52 + bag 80 + menu 56 of the header above */
+  .sort {
+    width: 188px;
+  }
+
+  .chips {
+    flex: none;
+    order: 5;
+    width: 100%;
+    border-top: 2px solid var(--ink);
+  }
+
+  .chips[data-empty] {
+    display: none;
+  }
+
+  .chips ul {
+    height: 52px;
+    padding: 0 var(--gutter);
+  }
+
+  .shop[data-side] .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    display: none;
+  }
+
+  .main,
+  .shop:not([data-side]) .main {
+    min-height: 60dvh;
+    padding: 20px calc(var(--gutter) + 4px) 0 var(--gutter);
+  }
+
+  .grid,
+  .grid[data-small],
+  .shop:not([data-side]) .grid,
+  .shop:not([data-side]) .grid[data-small] {
+    --cols: 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid,
+  .grid[data-small],
+  .shop:not([data-side]) .grid,
+  .shop:not([data-side]) .grid[data-small] {
+    --cols: 2;
+  }
+}
+
+@media (max-width: 320px) {
+  .sort {
+    width: 100%;
+    border-top: 2px solid var(--ink);
+    border-left: 0;
+  }
+
+  .sort > button {
+    min-height: 48px;
+  }
+
+  .sort > ul {
+    inset-inline: 0;
+  }
+}

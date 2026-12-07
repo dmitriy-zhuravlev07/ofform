@@ -1,0 +1,70 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.first,
+.last,
+.country,
+.line2 {
+  grid-column: span 2;
+}
+
+.line1 {
+  grid-column: span 4;
+}
+
+/* the last row: city, then whatever this country uses, then the phone */
+.city,
+.phone {
+  grid-column: span 3;
+}
+
+.grid[data-zip] .city {
+  grid-column: span 2;
+}
+
+.grid[data-zip] .zip,
+.grid[data-zip] .phone {
+  grid-column: span 2;
+}
+
+.grid[data-region][data-zip] .city {
+  grid-column: span 2;
+}
+
+.grid[data-region][data-zip] .region,
+.grid[data-region][data-zip] .zip {
+  grid-column: span 1;
+}
+
+@media (max-width: 720px) {
+  .first,
+  .last,
+  .grid[data-zip] .city,
+  .grid[data-zip] .zip,
+  .grid[data-region][data-zip] .city {
+    grid-column: span 3;
+  }
+
+  .country,
+  .line1,
+  .line2,
+  .city,
+  .phone,
+  .grid[data-zip] .phone,
+  .grid[data-region][data-zip] .phone {
+    grid-column: 1 / -1;
+  }
+
+  .grid[data-region][data-zip] .city {
+    grid-column: 1 / -1;
+  }
+
+  .grid[data-region][data-zip] .region,
+  .grid[data-region][data-zip] .zip {
+    grid-column: span 3;
+  }
+}

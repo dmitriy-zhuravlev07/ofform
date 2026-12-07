@@ -1,0 +1,38 @@
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.blank {
+  object-fit: contain;
+  user-select: none;
+}
+
+.area {
+  position: absolute;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.layer {
+  position: absolute;
+  width: max-content;
+  line-height: 0.98;
+  text-align: center;
+  white-space: pre;
+  user-select: none;
+}
+
+.layer img {
+  width: 100%;
+}
+
+.layer[data-font="head"] {
+  font-family: var(--font-head);
+}
+
+.layer[data-font="body"] {
+  font-family: var(--font-body);
+  font-weight: 700;
+}

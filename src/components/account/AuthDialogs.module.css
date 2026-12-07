@@ -1,0 +1,27 @@
+.welcome {
+  display: grid;
+  gap: 14px;
+  padding: 28px 24px 30px;
+  line-height: 1.5;
+}
+
+.big {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+@media (max-width: 460px) {
+  .actions > * {
+    width: calc(100% - 4px);
+  }
+}

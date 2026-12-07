@@ -1,0 +1,57 @@
+/* starts a little earlier, so the heading shows on the first screen */
+.section {
+  padding-top: clamp(44px, 3.6vw, 68px);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.fits {
+  display: flex;
+  border: 2px solid var(--ink);
+}
+
+.fits button {
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.fits button + button {
+  border-left: 2px solid var(--ink);
+}
+
+.fits button:hover {
+  background: var(--concrete);
+}
+
+.fits button[aria-pressed="true"] {
+  background: var(--lime);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 2.8vw, 48px) var(--gap);
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .fits button {
+    padding: 0 14px;
+  }
+}

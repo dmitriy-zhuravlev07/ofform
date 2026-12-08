@@ -4,11 +4,9 @@ import { NameMark } from "@/components/about/NameMark";
 import { Service } from "@/components/home/Service";
 import { Button } from "@/components/ui/Button";
 import styles from "./page.module.css";
+import { page } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "OFFORM makes clothes outside the standard: cut, sewn and printed on one floor.",
-};
+export const metadata: Metadata = page("About", "OFFORM makes clothes outside the standard: cut, sewn and printed on one floor.");
 
 const STEPS = [
   { title: "Draw", text: "A pattern starts as a regular one. Then one thing is moved: a seam, a pocket, the middle of the front. If it still looks regular, it moves again." },

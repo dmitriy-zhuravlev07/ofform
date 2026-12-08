@@ -8,11 +8,9 @@ import { SizeTabs } from "@/components/help/SizeTabs";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { EMAIL, RETURN_STEPS, SHIPPING_TABLE, TOPICS } from "@/data/help";
+import { page } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: "Help",
-  description: "Shipping, returns, sizes, payment and the print studio. Or write to a person.",
-};
+export const metadata: Metadata = page("Help", "Shipping, returns, sizes, payment and the print studio. Or write to a person.");
 
 const NAV = [...TOPICS.map((t) => ({ id: t.id, title: t.title })), { id: "contact", title: "Contact" }];
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import styles from "@/components/help/Help.module.css";
 import { SideNav } from "@/components/help/SideNav";
 import { LEGAL } from "@/data/legal";
+import { page } from "@/lib/meta";
 
 export const dynamicParams = false;
 
@@ -10,7 +11,7 @@ export const generateStaticParams = () => Object.keys(LEGAL).map((slug) => ({ sl
 
 export async function generateMetadata({ params }: PageProps<"/info/[slug]">): Promise<Metadata> {
   const doc = LEGAL[(await params).slug];
-  return { title: doc.title, description: doc.lead };
+  return page(doc.title, doc.lead);
 }
 
 export default async function InfoPage({ params }: PageProps<"/info/[slug]">) {

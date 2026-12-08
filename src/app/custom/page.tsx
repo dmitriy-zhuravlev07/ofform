@@ -6,11 +6,9 @@ import { blankImage, BLANKS } from "@/data/blanks";
 import { formatPrice } from "@/data/products";
 import { TIERS } from "@/lib/tiers";
 import styles from "./page.module.css";
+import { page } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: "Print studio",
-  description: "Put your picture or text on a blank tee, hoodie, sweatshirt, tote or cap. One piece is enough.",
-};
+export const metadata: Metadata = page("Print studio", "Put your picture or text on a blank tee, hoodie, sweatshirt, tote or cap. One piece is enough.");
 
 const METHODS = [
   {

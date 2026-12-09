@@ -4,6 +4,8 @@
 
 OFFORM is an independent portfolio project by Dmytro Zhuravlov. It pairs an editorial clothing shop with a customization workflow that takes a design from a garment preview through pricing, the bag, and a simulated checkout.
 
+[Open the live demo](https://ofform.dzlabs.workers.dev/)
+
 ![OFFORM homepage hero with the Built for rain look and its shoppable outfit](docs/images/ofform-home-hero.jpg)
 
 ## Features

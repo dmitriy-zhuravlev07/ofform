@@ -1,9 +1,9 @@
+/* lives inside the sticky header, so it hangs right under it however far the page is scrolled */
 .region {
-  position: fixed;
+  position: absolute;
   right: var(--gutter);
-  top: calc(var(--header-h) + var(--bar-h) + 16px);
-  z-index: 60;
-  left: auto;
+  top: calc(100% + 2px + 16px);
+  z-index: 5;
 }
 
 .toast {
@@ -64,6 +64,12 @@
 
 .close:hover {
   background: var(--lime);
+}
+
+@media (max-width: 640px) {
+  .region {
+    top: calc(100% + 2px + 10px);
+  }
 }
 
 @keyframes in {

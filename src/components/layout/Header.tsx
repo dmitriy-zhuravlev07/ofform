@@ -9,6 +9,7 @@ import { categoriesFor, countFor, FITS, type Fit } from "@/data/products";
 import { openAuth, useAccount } from "@/lib/account";
 import { openSearch } from "@/lib/search";
 import { openBag, useCartCount, useWishlist } from "@/lib/cart";
+import { CartToast } from "@/components/cart/CartToast";
 import { HomeLink } from "./HomeLink";
 import { MobileMenu } from "./MobileMenu";
 import styles from "./Header.module.css";
@@ -221,6 +222,8 @@ export function Header() {
             <Icon name={open ? "close" : "menu"} />
           </button>
         </div>
+
+        <CartToast />
       </header>
 
       <div id="menu" className={styles.menu} hidden={!open} onClick={(e) => (e.target as Element).closest("a") && setOpen(false)}>

@@ -3,7 +3,6 @@ import { AuthDialogs } from "@/components/account/AuthDialogs";
 import { BagDrawer } from "@/components/cart/BagDrawer";
 import { QuickAdd } from "@/components/cart/QuickAdd";
 import { SearchPanel } from "@/components/search/SearchPanel";
-import { CartToast } from "@/components/cart/CartToast";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { share, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/meta";
@@ -31,7 +30,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <CartToast />
         <BagDrawer />
         <QuickAdd />
         <AuthDialogs />
